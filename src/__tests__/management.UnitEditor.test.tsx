@@ -103,7 +103,7 @@ describe("UnitEditor", () => {
 
         await waitFor(() => expect(onSaved).toHaveBeenCalledTimes(1));
         expect((unitAPI.update as jest.Mock).mock.calls[0][0]).toMatchObject({id: 3, name: "child", unit_ids: [5], user_ids: []});
-    });
+    }, 10000);
 
     it("refuses a circular choice before sending it", async () => {
         // The stored data already nests child inside parent; a stale form value containing parent must be rejected

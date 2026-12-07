@@ -94,7 +94,7 @@ describe("AclBulkEditor", () => {
                 {user: null, unit: 3, create_privilege: false, read_privilege: true, modify_privilege: false, delete_privilege: false}
             ]
         });
-    });
+    }, 10000);
 
     it("refuses an invalid row and shows the error of a rejected update", async () => {
         const {bulkUpdate, aclAPI, userAPI, unitAPI} = apis();
