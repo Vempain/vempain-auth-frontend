@@ -1,4 +1,4 @@
-import {Button, Col, Form, type FormInstance, Row, Select, Switch} from "antd";
+import {Button, Col, Form, type FormInstance, Input, Row, Select, Switch} from "antd";
 import {MinusCircleFilled, PlusCircleFilled} from "@ant-design/icons";
 import {useTranslation} from "react-i18next";
 
@@ -122,6 +122,7 @@ export function AclRowsEditor({
     const text = (key: AclRowTranslationKey) => t(key, {defaultValue: ACL_ROW_TRANSLATION_DEFAULTS[key]});
     const hasUnits = units !== undefined;
     const rows = (Form.useWatch(fieldName, form) ?? []) as Array<Record<string, unknown> | undefined>;
+    const listInitialValue = form.getFieldValue(fieldName) === undefined ? initialValue : undefined;
 
     function validateGrantee(rowName: number): Promise<void> {
         const userId = parseOptionalId(form.getFieldValue([fieldName, rowName, userField]));
@@ -205,13 +206,17 @@ export function AclRowsEditor({
                         </Row>
                 )}
 
-                <Form.List name={fieldName} initialValue={initialValue}>
+                <Form.List name={fieldName} initialValue={listInitialValue}>
                     {(fields, {add, remove}) => (
                             <>
                                 {fields.map(field => (
                                         <Row gutter={16} align="middle" key={field.key} data-testid={rowTestId}>
                                             <Col span={userSpan}>
-                                                {hiddenFields.map(hidden => <Form.Item key={hidden} name={[field.name, hidden]} hidden={true}/>)}
+                                                {hiddenFields.map(hidden => (
+                                                        <Form.Item key={hidden} name={[field.name, hidden]} hidden={true}>
+                                                            <Input type="hidden"/>
+                                                        </Form.Item>
+                                                ))}
                                                 <Form.Item name={[field.name, userField]}
                                                            dependencies={hasUnits ? [[fieldName, field.name, unitField]] : undefined}
                                                            rules={[{validator: () => validateGrantee(field.name)}]}>
