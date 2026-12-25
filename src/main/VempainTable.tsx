@@ -391,7 +391,7 @@ export async function fetchAllPages<RecordType>(fetcher: VempainTableFetcher<Rec
 
 /**
  * Renders a single cell the same way the table would, so that tags, links and formatted values look identical in the
- * collapsed view. Cells that render as `{children, props}` objects are unwrapped.
+ * collapsed view.
  */
 export function renderCollapsedValue<RecordType>(
         column: VempainColumnType<RecordType> | VempainColumnGroupType<RecordType>,
@@ -401,11 +401,6 @@ export function renderCollapsedValue<RecordType>(
     const rawValue = "dataIndex" in column ? readDataIndex(record, column.dataIndex) : undefined;
     const render = "render" in column ? column.render : undefined;
     const rendered = render ? render(rawValue, record, index) : rawValue;
-
-    if (rendered !== null && typeof rendered === "object" && !Array.isArray(rendered) && "children" in (rendered as object)
-            && !("$$typeof" in (rendered as object))) {
-        return (rendered as { children?: ReactNode }).children ?? null;
-    }
 
     if (rendered === undefined || rendered === null || typeof rendered === "boolean") {
         return typeof rendered === "boolean" ? String(rendered) : "";
@@ -480,6 +475,7 @@ function enhanceColumn<RecordType>(
         return {
             ...column,
             key: column.key ?? identity,
+            filteredValue: column.filteredValue ?? filters[identity] ?? null,
             onFilter: serverMode ? undefined : column.onFilter,
             sorter: !serverMode && column.sorter === true ? defaultSorter : column.sorter
         };

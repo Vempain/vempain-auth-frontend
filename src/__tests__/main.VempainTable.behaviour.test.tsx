@@ -107,7 +107,7 @@ function columns(): VempainColumnsType<Row> {
         {title: "Name", dataIndex: "name", key: "name", mobile: true, sorter: true},
         {title: "Status", dataIndex: "status", key: "status", filters: [{text: "Active", value: "active"}, {text: "Inactive", value: "inactive"}]},
         {title: "Email", dataIndex: "email", key: "email"},
-        {title: () => <span>Created</span>, dataIndex: "created", key: "created", searchable: false, render: value => ({children: `on ${value}`, props: {}})},
+        {title: () => <span>Created</span>, dataIndex: "created", key: "created", searchable: false, render: value => `on ${value}`},
         {title: "Actions", key: "actions", render: (_value, record) => <button type="button">act {record.id}</button>}
     ];
 }
@@ -166,7 +166,7 @@ describe("VempainTable helpers", () => {
         expect(renderCollapsedValue({dataIndex: "name"}, rows[0], 0)).toBe("Grace");
         expect(renderCollapsedValue({dataIndex: "name", render: () => null}, rows[0], 0)).toBe("");
         expect(renderCollapsedValue({dataIndex: "name", render: () => true}, rows[0], 0)).toBe("true");
-        expect(renderCollapsedValue({dataIndex: "name", render: () => ({children: undefined, props: {}})}, rows[0], 0)).toBeNull();
+        expect(renderCollapsedValue({dataIndex: "name", render: () => null}, rows[0], 0)).toBe("");
         expect(renderCollapsedValue<Row>({dataIndex: ["nested", "name"]}, rows[0], 0)).toBe("");
         expect(renderCollapsedValue({key: "actions"}, rows[0], 0)).toBe("");
         const element = <b>bold</b>;
